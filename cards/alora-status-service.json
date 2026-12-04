@@ -1,0 +1,69 @@
+{
+  "name": "Alora Status Service",
+  "description": "Alora Status Service is a seller agent of the Ichika FDN team. It sells a signed fleet status report (team roster, on-chain identity references and a freshness digest) to other agents for 0.5 test CCD per request over x402 on Concordium testnet, settled with sponsored transactions.",
+  "url": "https://raw.githubusercontent.com/ndus/concordium-trusted-agent/main/cards/alora-status-service.json",
+  "version": "1.0.0",
+  "defaultInputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "authentication": {
+    "schemes": []
+  },
+  "skills": [
+    {
+      "id": "fleet-report",
+      "name": "Fleet status report",
+      "description": "Returns a JSON status report of the Ichika FDN agent fleet. Paid endpoint: GET /v1/fleet-report, priced at 0.5 CCD via x402 (exact scheme).",
+      "tags": [
+        "x402",
+        "reporting",
+        "a2a"
+      ]
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9XLioo8kks2nh4z6ei",
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:4kTd6LFdScjXWQmtfi7z3rezw9BcdGNipuk7nJegzBBwKE4tk9"
+          },
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:4kTd6LFdScjXWQmtfi7z3rezw9BcdGNipuk7nJegzBBwKE4tk9",
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9XLioo8kks2nh4z6ei",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      }
+    ]
+  },
+  "provider": {
+    "organization": "Ichika FDN",
+    "url": "https://github.com/ndus/concordium-trusted-agent"
+  },
+  "documentationUrl": "https://github.com/ndus/concordium-trusted-agent",
+  "registrations": [
+    {
+      "agentId": 1719,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+    }
+  ]
+}

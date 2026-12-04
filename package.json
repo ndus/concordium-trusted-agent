@@ -1,0 +1,33 @@
+{
+  "name": "concordium-trusted-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ichika FDN \u2014 Trusted Agent: CIS-8004 agent identity + badge-gated x402 payments on Concordium testnet",
+  "scripts": {
+    "demo": "tsx src/demo.ts",
+    "server": "tsx src/server.ts",
+    "client": "tsx src/client.ts",
+    "setup:identity": "tsx scripts/identity.ts",
+    "setup:accounts": "tsx scripts/accounts.ts",
+    "setup:register": "tsx scripts/register.ts",
+    "setup:cards": "tsx scripts/card.ts",
+    "verify:payment": "tsx scripts/verify-payment.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@concordium/web-sdk": "^12.1.0",
+    "@scure/bip39": "^2.4.0",
+    "@x402/concordium": "^2.33.0",
+    "@x402/core": "^2.33.0",
+    "@x402/express": "^2.33.0",
+    "@x402/fetch": "^2.33.0",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

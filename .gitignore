@@ -1,0 +1,8 @@
+node_modules/
+keys/
+*.key
+seed.txt
+identity.json
+accounts.json
+.env
+dist/
