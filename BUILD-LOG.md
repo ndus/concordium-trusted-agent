@@ -15,6 +15,7 @@ Deadline: **9 Dec 2026, 23:59 UTC** (10 Dec 06:59 WIB). Network: **Concordium TE
 | 5. Local git repo | ✅ done 2026-12-04 |
 | 6. GitHub push | ✅ done 2026-12-05 — https://github.com/ndus/concordium-trusted-agent (public) |
 | 7. Demo video (≤ 3 min) | ✅ done 2026-12-05 — `concordium-demo.mp4`, 107 s (in ~/workspace/your_files/) |
+| 8. Agent Card re-pin (canonical repo URLs) | ✅ done 2026-12-05 — both cards re-pinned + verified |
 
 ## Key facts
 
@@ -45,7 +46,10 @@ seed + identity object + account keys in `keys/` (mode 600, git-ignored).
 Agent Cards (byte-exact, SHA-256 pinned on chain):
 - Ichika FDN → https://pomf2.lain.la/f/eq8yzm0r.json (sha256 227ae582fc368dff19d9e6faaa960c54fa3c3f1eff323b4971f8a3b45eee9b47), local copy cards/ichika-fdn.json
 - Alora Status Service → https://pomf2.lain.la/f/71o2s61v.json (sha256 ace1e1ad7ce5ca76aa48fdf4311309160c90f01501d10302ce55c2f839a68bf0), local copy cards/alora-status-service.json
-- After the GitHub repo is public, re-pin both cards to their canonical repo URLs with `npx tsx scripts/card.ts --repin`.
+- ✅ Re-pinned 2026-12-05 to the canonical repo URLs (`npx tsx scripts/card.ts --repin`):
+  - Ichika FDN → https://raw.githubusercontent.com/ndus/concordium-trusted-agent/main/cards/ichika-fdn.json — re-pin tx `2a26440059468ec60bc791828be110059dc6e13fad978040aa91066a107813c3`
+  - Alora Status Service → https://raw.githubusercontent.com/ndus/concordium-trusted-agent/main/cards/alora-status-service.json — re-pin tx `c9ec9d0b2e8e89757371962fee9dfeaf539358802b7022455296f2e364cc211f`
+  - Verified after re-pin: check-badge `badge_valid: true`, status Active, 0 issues, hash matches on-chain for both; `verify_agent_card` match = true for both. (A `main` branch was pushed from `master` so the cards' canonical `/main/` URLs resolve byte-exact.)
 
 ## x402 payment evidence
 
@@ -64,6 +68,7 @@ Agent Cards (byte-exact, SHA-256 pinned on chain):
 - [x] Demo video (≤ 3 min) — done 2026-12-05: `concordium-demo.mp4` (107 s, 1280×720; slides + real live-run terminal output incl. a fresh sponsored x402 settlement, tx b61c3d67…f015)
 - [ ] Discord connect on Encode/Concordium — user account step
 - [x] GitHub push of this repo — done 2026-12-05 (user approved "gas"): https://github.com/ndus/concordium-trusted-agent — pre-push secret scan clean: `keys/` git-ignored, no secret values in any tracked file
+- [x] Agent Card re-pin to canonical repo URLs — done 2026-12-05 (user approved "gas"): Ichika FDN tx `2a264400…13c3`, Alora tx `c9ec9d0b…11f`; both verified (badge Active, hash match)
 - [ ] Final submission on Encode project page — user account step
 
 ## Log
@@ -95,3 +100,11 @@ Agent Cards (byte-exact, SHA-256 pinned on chain):
   fresh live `npm run demo` run on 2026-12-05 that settled a new sponsored
   x402 payment (tx b61c3d679371c026b739869f6aa494d7ec2b66f5563b8a02999ff11b5851f015).
   Remaining: Discord connect + final Encode submission (user account steps).
+- 2026-12-05 — Agent Cards re-pinned to canonical GitHub repo URLs (user approved
+  "gas"). A `main` branch was first pushed from `master` because the cards'
+  canonical URLs reference `/main/` (repo was pushed with `master` only); raw
+  URLs verified byte-exact (SHA-256 matches the pinned hashes). Re-pin txs:
+  Ichika FDN `2a26440059468ec60bc791828be110059dc6e13fad978040aa91066a107813c3`,
+  Alora Status Service `c9ec9d0b2e8e89757371962fee9dfeaf539358802b7022455296f2e364cc211f`.
+  Post-re-pin verification: check-badge badge_valid + Active + 0 issues and
+  verify_agent_card match for both agents.
