@@ -12,7 +12,9 @@ Deadline: **9 Dec 2026, 23:59 UTC** (10 Dec 06:59 WIB). Network: **Concordium TE
 | 3b. x402 agent-to-agent payment | ✅ done 2026-12-04 — live sponsored settlement |
 | 3c. Demo (CLI + web page) | ✅ done 2026-12-04 — `npm run demo`, page at `/` |
 | 4. Evidence + SUBMISSION.md | ✅ done 2026-12-04 |
-| 5. Local git repo | ✅ done 2026-12-04 — local only, NOT pushed |
+| 5. Local git repo | ✅ done 2026-12-04 |
+| 6. GitHub push | ✅ done 2026-12-05 — https://github.com/ndus/concordium-trusted-agent (public) |
+| 7. Demo video (≤ 3 min) | ✅ done 2026-12-05 — `concordium-demo.mp4`, 107 s (in ~/workspace/your_files/) |
 
 ## Key facts
 
@@ -59,9 +61,9 @@ Agent Cards (byte-exact, SHA-256 pinned on chain):
 
 ## Pending user steps
 
-- [ ] Demo video (≤ 3 min) — needs user recording/approval
+- [x] Demo video (≤ 3 min) — done 2026-12-05: `concordium-demo.mp4` (107 s, 1280×720; slides + real live-run terminal output incl. a fresh sponsored x402 settlement, tx b61c3d67…f015)
 - [ ] Discord connect on Encode/Concordium — user account step
-- [ ] GitHub push of this repo — user approval step
+- [x] GitHub push of this repo — done 2026-12-05 (user approved "gas"): https://github.com/ndus/concordium-trusted-agent — pre-push secret scan clean: `keys/` git-ignored, no secret values in any tracked file
 - [ ] Final submission on Encode project page — user account step
 
 ## Log
@@ -85,3 +87,11 @@ Agent Cards (byte-exact, SHA-256 pinned on chain):
   network with a 0.5 CCD per-payment cap — a deliberate safety feature, kept on.
   The public x402.org facilitator has no Concordium support, hence the local
   facilitator with our sponsor account.
+- 2026-12-05 — User approved ("gas") the remaining agent-side submission steps.
+  Secret scan of all tracked files (no secret values; code only reads `keys/`,
+  which is git-ignored), repo created public at
+  https://github.com/ndus/concordium-trusted-agent and pushed. Demo video
+  produced: `concordium-demo.mp4` (107 s) — slides + terminal frames from a
+  fresh live `npm run demo` run on 2026-12-05 that settled a new sponsored
+  x402 payment (tx b61c3d679371c026b739869f6aa494d7ec2b66f5563b8a02999ff11b5851f015).
+  Remaining: Discord connect + final Encode submission (user account steps).
